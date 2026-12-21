@@ -48,7 +48,7 @@ print(f"Using {device} device")
 # Mocap Settings
 # -------------------------------------------------------------------------------------------------
 
-"""
+
 # Example: FBX
 mocap_file_path = "data/mocap/"
 mocap_files = ["Muriel_Blumen_Baile.fbx", "Muriel_RO_37-4-1.fbx"]
@@ -58,8 +58,9 @@ mocap_pos_scale = 1.0
 mocap_fps = 50
 mocap_loss_weights_file = None
 train_root_trajectory = False
-"""
 
+
+"""
 # Example: NPZ
 mocap_file_path = "data/mocap/"
 mocap_files = ["Muriel_Fluidity_FullBody.npz", "Muriel_Particles_FullBody.npz", "Muriel_Staccato_FullBody.npz"]
@@ -69,6 +70,7 @@ mocap_pos_scale = 100.0
 mocap_fps = 25
 mocap_loss_weights_file = "data/configs/Mediapipe_joint_loss_weights.json"
 train_root_trajectory = False
+"""
 
 # -------------------------------------------------------------------------------------------------
 # Save Paths Settings
@@ -117,7 +119,7 @@ target_beta_ratio = 0.5
 save_weights = True
 save_weights_interval = 50
 load_weights = False
-load_weights_file = "results/Muriel_Blumen_RO_fbx_5/weights/vae_weight_epoch_200.pt"
+load_weights_file = "results/Muriel_Blumen_RO_fbx_5/weights/vae_weight_epoch_200.pth"
 
 # -------------------------------------------------------------------------------------------------
 # Render Settings
@@ -584,7 +586,7 @@ def train(train_dataloader, test_dataloader, epochs):
         test_loss_per_epoch = np.mean(np.array(test_loss_per_epoch))
 
         if epoch % save_weights_interval == 0 and save_weights:
-            torch.save(vae.state_dict(), f"{save_weights_path}vae_weight_epoch_{epoch}.pt")
+            torch.save(vae.state_dict(), f"{save_weights_path}vae_weight_epoch_{epoch}.pth")
 
         loss_history["train"].append(train_loss_per_epoch)
         loss_history["test"].append(test_loss_per_epoch)
@@ -927,7 +929,7 @@ if save_weights == True:
     loss_history = train(train_dataloader, test_dataloader, epochs)
     utils.save_loss_as_csv(loss_history, f"{save_history_path}history_{epochs}.csv")
     plot_training_history(loss_history, f"{save_history_path}history_{epochs}.png")
-    torch.save(vae.state_dict(), f"{save_weights_path}vae_weight_epoch_{epochs}.pt")
+    torch.save(vae.state_dict(), f"{save_weights_path}vae_weight_epoch_{epochs}.pth")
 
 # -------------------------------------------------------------------------------------------------
 # Create Latent Space Plot

@@ -84,7 +84,7 @@ vae_window_length = 64
 # Training Settings
 # -------------------------------------------------------------------------------------------------
 
-vae_weights_file = "data/results/weights/vae_weight_epoch_200.pt"
+vae_weights_file = "data/models/Muriel_Blumen_RO_npz_ld16/weights/vae_weight_epoch_200.pth"
 
 # -------------------------------------------------------------------------------------------------
 # OSC Settings
